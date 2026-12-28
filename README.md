@@ -3,6 +3,10 @@
 A Pi Roam plugin. It gives each of your first nine projects a key that opens it, and shows the key on the project's
 row in the left rail.
 
+![A project's row in the rail with its key, ^2, as a keycap at the row's end](docs/rail.png)
+
+*The key as the Instrument theme draws it.*
+
 | Device | Keys |
 | --- | --- |
 | Mac | Ctrl+1 to Ctrl+9 |
