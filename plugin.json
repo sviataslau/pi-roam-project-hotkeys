@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "project.hotkeys",
+	"version": "0.1.0",
+	"title": "Project hotkeys",
+	"description": "Keys that open your projects: the first nine of the coding rail, by their order there (Ctrl+1 to Ctrl+9 on a Mac, Alt+1 to Alt+9 elsewhere), each key shown on its project's row. Change them in your Keyboard shortcuts."
+}
