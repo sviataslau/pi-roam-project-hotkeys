@@ -12,6 +12,8 @@ row in the left rail.
 | Mac | Ctrl+1 to Ctrl+9 |
 | Other | Alt+1 to Alt+9 |
 
+Press the key of the project that is already open to fold its row in the rail. Press it again to unfold it.
+
 A project's number is its place among the projects in the rail, from the top. The rail sorts projects by name, so a
 new or renamed project can move the numbers.
 

@@ -1,6 +1,7 @@
 // The project hotkeys plugin on the page: nine commands, Open project 1 to 9, each with a default key (Ctrl+1 to
 // Ctrl+9 on a Mac, Alt+1 to Alt+9 elsewhere) that the person may change or remove in their Keyboard shortcuts, as any
-// command's. A project's number is its place among the projects of the coding rail, from the top.
+// command's. A project's number is its place among the projects of the coding rail, from the top. The key of the
+// project already shown folds or unfolds its row.
 //
 // The rail has no place of its own for a key on a row, so each key is drawn into an element this plugin adds to the
 // row's end (`data-project-hotkey`, its value the project's number, its text the key). A theme may dress that element;
@@ -60,11 +61,17 @@ function projectRows(): { link: HTMLAnchorElement; end: Element | null }[] {
 	return rows;
 }
 
-/** Opens the project in slot `index`, as a press on its row does. */
+/**
+ * Opens the project in slot `index`, as a press on its row does. Where that project is the one shown already, the key
+ * folds its row instead, or unfolds it: a second press puts its sessions away, a third brings them back.
+ */
 function open(index: number): void {
 	const row = projectRows()[index];
 	if (row !== undefined) {
-		row.link.click();
+		const shown = row.link.getAttribute("aria-current") === "page";
+		const fold = row.link.closest('[class*="_rail_line"]')?.querySelector<HTMLElement>("[data-coding-fold]");
+		if (shown && fold !== null && fold !== undefined) fold.click();
+		else row.link.click();
 		return;
 	}
 	const href = seen[index];
